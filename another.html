@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Life Impact & Addiction Calculator</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; background-color: #f4f4f9; color: #333; }
+        .form-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 600px; margin: auto; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .question-group { margin-bottom: 20px; padding: 10px; border-left: 4px solid #3498db; background: #fdfdfd; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; }
+        input[type="text"], input[type="number"], select, textarea { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        .btn { background: #e74c3c; color: white; padding: 12px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; width: 100%; margin-top: 20px; }
+        .btn:hover { background: #c0392b; }
+        #result { margin-top: 30px; padding: 20px; border-radius: 8px; background: #2c3e50; color: white; display: none; }
+        .stat-val { color: #f1c40f; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1>Life Impact Assessment</h1>
+    <form id="addictionForm">
+        <div class="question-group">
+            <label>Full Name</label>
+            <input type="text" id="username" placeholder="Enter your name">
+            <label>Current Age</label>
+            <input type="number" id="age" placeholder="Years">
+        </div>
+
+        <div class="question-group">
+            <label>Do you smoke cigarettes?</label>
+            <input type="radio" name="isSmoker" value="yes" checked> Yes 
+            <input type="radio" name="isSmoker" value="no"> No
+            <br><br>
+            <label>Brand & Price per pack (10 sticks)</label>
+            <select id="pricePerPack">
+                <option value="7">Royel's family ($7)</option>
+                <option value="10">Camel ($10)</option>
+                <option value="15">Gold Leaf ($15)</option>
+                <option value="20">Benson ($20)</option>
+                <option value="8">Derby ($8)</option>
+            </select>
+            <label>Sticks smoked per day?</label>
+            <input type="number" id="sticksPerDay" value="10">
+        </div>
+
+        <div class="question-group">
+            <label>Primary Substance Use</label>
+            <select id="drugType">
+                <option value="none">None</option>
+                <option value="alcohol">Alcohol</option>
+                <option value="weed">Weed</option>
+                <option value="hard">Hard Drugs (Heroin/Eyaba)</option>
+            </select>
+            <label>Daily spending on these substances ($)</label>
+            <input type="number" id="drugSpend" value="0">
+            <label>Years of active usage?</label>
+            <input type="number" id="usageYears" value="1">
+        </div>
+
+        <button type="button" class="btn" onclick="generateRealityCheck()">Calculate Reality Check</button>
+    </form>
+
+    <div id="result">
+        <h2>Report for <span id="resName"></span></h2>
+        <hr>
+        <p>💵 <b>Financial Loss:</b> Over the next 10 years, you will spend approximately <span class="stat-val" id="resMoney"></span>.</p>
+        <p>🕒 <b>Time Impact:</b> You have already spent roughly <span class="stat-val" id="resTime"></span> hours on these habits.</p>
+        <p>🫁 <b>Health Warning:</b> <span id="resHealth"></span></p>
+        <p>🚀 <b>Opportunity:</b> If you invested that money at 7% interest, you could have <span class="stat-val" id="resInvest"></span> in 10 years.</p>
+    </div>
+</div>
+
+<script>
+    function generateRealityCheck() {
+        // Get Inputs
+        const name = document.getElementById('username').value || "Guest";
+        const age = parseInt(document.getElementById('age').value) || 0;
+        const sticks = parseInt(document.getElementById('sticksPerDay').value) || 0;
+        const packPrice = parseFloat(document.getElementById('pricePerPack').value);
+        const drugSpend = parseFloat(document.getElementById('drugSpend').value) || 0;
+        const yearsUsed = parseInt(document.getElementById('usageYears').value) || 0;
+
+        // Calculations
+        const dailyCigCost = (sticks / 20) * packPrice;
+        const totalDailySpend = dailyCigCost + drugSpend;
+        const tenYearSpend = totalDailySpend * 365 * 10;
+        
+        // Time Lost (Assuming 10 mins per smoke/session)
+        const dailyMinutes = sticks * 10; 
+        const totalHoursLost = (dailyMinutes * 365 * yearsUsed) / 60;
+
+        // Investment potential (Simple compound interest formula approximation)
+        const investPotential = tenYearSpend * 1.5; 
+
+        // Health Message
+        let healthMsg = "";
+        if (sticks > 15) healthMsg = "High risk of respiratory failure and cardiovascular blockages.";
+        else if (sticks > 0) healthMsg = "Moderate risk of lung capacity reduction and dental decay.";
+        else healthMsg = "Focus on maintaining clean vitals.";
+
+        // Display Results
+        document.getElementById('resName').innerText = name;
+        document.getElementById('resMoney').innerText = "$" + tenYearSpend.toLocaleString();
+        document.getElementById('resTime').innerText = Math.round(totalHoursLost).toLocaleString();
+        document.getElementById('resHealth').innerText = healthMsg;
+        document.getElementById('resInvest').innerText = "$" + Math.round(investPotential).toLocaleString();
+        
+        document.getElementById('result').style.display = 'block';
+    }
+</script>
+
+</body>
+        <div>
+            design By Sreyan Dutta Antu 
+        </div>  
+
+</html>
